@@ -17,4 +17,6 @@ web/
 
 # Documentation & temporary files
 *.md
+*.pdf
+*.docx
 *.log
