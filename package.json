@@ -10,7 +10,8 @@
     "build": "npx expo export -p web && node scripts/pwa-postbuild.js",
     "admin": "npx serve \"ADMIN ENTRENOSOTROS\" -l 3001",
     "eas:login": "npx eas-cli login",
-    "build:apk": "npx eas-cli build -p android --profile preview"
+    "build:apk": "npx eas-cli build -p android --profile preview",
+    "seed": "node scripts/seedData.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~4.0.1",

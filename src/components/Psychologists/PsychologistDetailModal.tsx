@@ -331,6 +331,14 @@ export const PsychologistDetailModal: React.FC<PsychologistDetailModalProps> = (
 
                     <Text style={styles.postContentText}>{post.content}</Text>
 
+                    {post.imageUrls && post.imageUrls.length > 0 ? (
+                      <Image
+                        source={{ uri: post.imageUrls[0] }}
+                        style={styles.postAttachedImage}
+                        resizeMode="cover"
+                      />
+                    ) : null}
+
                     {post.hashtags && post.hashtags.length > 0 ? (
                       <View style={styles.postHashtagsRow}>
                         {post.hashtags.map((tag, hIdx) => (
@@ -719,6 +727,13 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     color: '#4A7FB8',
+  },
+  postAttachedImage: {
+    width: '100%',
+    height: 190,
+    borderRadius: 12,
+    marginBottom: 10,
+    backgroundColor: '#E2E8F0',
   },
   postFooterRow: {
     flexDirection: 'row',

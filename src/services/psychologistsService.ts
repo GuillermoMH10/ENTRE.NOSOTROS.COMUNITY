@@ -112,23 +112,31 @@ export const getPsychologistPosts = async (
 ): Promise<Post[]> => {
   try {
     const postsRef = collection(db, 'posts');
-    const q = query(
-      postsRef,
-      where('authorUsername', '==', psychologistName),
-      limit(10)
-    );
-    const snapshot = await getDocs(q);
+    const [byNameSnap, byIdSnap] = await Promise.all([
+      getDocs(query(postsRef, where('authorUsername', '==', psychologistName), limit(15))),
+      psychologistId
+        ? getDocs(query(postsRef, where('authorId', '==', psychologistId), limit(15)))
+        : Promise.resolve(null),
+    ]);
 
-    if (!snapshot.empty) {
-      return snapshot.docs.map((d) => {
+    const seen = new Map<string, Post>();
+    const collectDocs = (snap: any) => {
+      if (!snap || snap.empty) return;
+      snap.docs.forEach((d: any) => {
+        if (seen.has(d.id)) return;
         const data = d.data();
-        return {
+        const imgs = Array.isArray(data.imageUrls) && data.imageUrls.length > 0
+          ? data.imageUrls
+          : data.imageUrl
+          ? [data.imageUrl]
+          : [];
+        seen.set(d.id, {
           id: d.id,
           authorId: data.authorId || psychologistId,
           authorUsername: data.authorUsername || psychologistName,
           authorAvatarUrl: data.authorAvatarUrl || '',
           content: data.content || '',
-          imageUrls: data.imageUrls || [],
+          imageUrls: imgs,
           hashtags: data.hashtags || [],
           reactions: data.reactions || {
             teEscucho: 0,
@@ -140,11 +148,14 @@ export const getPsychologistPosts = async (
           savedBy: data.savedBy || [],
           createdAt: data.createdAt || 'Reciente',
           timestamp: data.timestamp || Date.now(),
-        };
+        });
       });
-    }
+    };
 
-    return [];
+    collectDocs(byNameSnap);
+    collectDocs(byIdSnap);
+
+    return Array.from(seen.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
   } catch (err) {
     console.warn('Error fetching psychologist posts:', err);
     return [];
