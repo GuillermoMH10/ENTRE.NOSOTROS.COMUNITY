@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -111,6 +111,45 @@ export const DesktopWebLayout: React.FC<DesktopWebLayoutProps> = ({
 
   // Search input in sidebar
   const [sidebarSearch, setSidebarSearch] = useState('');
+
+  // Acceso oculto a Panel de Administración en Laptop (10 clics seguidos en pantalla)
+  const [isAdminShortcutOpen, setIsAdminShortcutOpen] = useState(false);
+  const adminClickCountRef = useRef(0);
+  const adminLastClickTsRef = useRef(0);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined' || isAdminShortcutOpen) {
+      return;
+    }
+
+    const handleGlobalLaptopClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tagName = target?.tagName?.toLowerCase();
+      if (tagName === 'input' || tagName === 'textarea') {
+        adminClickCountRef.current = 0;
+        return;
+      }
+
+      const now = Date.now();
+      if (now - adminLastClickTsRef.current <= 1200) {
+        adminClickCountRef.current += 1;
+      } else {
+        adminClickCountRef.current = 1;
+      }
+      adminLastClickTsRef.current = now;
+
+      if (adminClickCountRef.current >= 10) {
+        adminClickCountRef.current = 0;
+        adminLastClickTsRef.current = 0;
+        setIsAdminShortcutOpen(true);
+      }
+    };
+
+    window.addEventListener('click', handleGlobalLaptopClick, true);
+    return () => {
+      window.removeEventListener('click', handleGlobalLaptopClick, true);
+    };
+  }, [isAdminShortcutOpen]);
 
   // Live user profile data (counts, cover photo, avatar)
   const [liveUserData, setLiveUserData] = useState<{
@@ -245,6 +284,43 @@ export const DesktopWebLayout: React.FC<DesktopWebLayoutProps> = ({
     { id: 'reglas', label: 'Reglas de Comunidad', icon: 'shield-checkmark-outline', iconActive: 'shield-checkmark' },
     { id: 'ayuda', label: 'Necesito Ayuda', icon: 'help-buoy-outline', iconActive: 'help-buoy' },
   ];
+
+  if (Platform.OS === 'web' && isAdminShortcutOpen) {
+    return (
+      <View style={styles.adminShortcutRoot}>
+        <View style={styles.adminShortcutTopBar}>
+          <TouchableOpacity
+            style={styles.adminShortcutBackBtn}
+            onPress={() => setIsAdminShortcutOpen(false)}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="arrow-back" size={17} color="#FFFFFF" />
+            <Text style={styles.adminShortcutBackText}>Regresar</Text>
+          </TouchableOpacity>
+
+          <View style={styles.adminShortcutTitleWrap}>
+            <Ionicons name="shield-checkmark-outline" size={15} color="#93C5FD" />
+            <Text style={styles.adminShortcutTitleText}>
+              Panel de Administración • Entre Nosotros
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.adminShortcutFrameContainer}>
+          {React.createElement('iframe', {
+            src: '/admin/index.html',
+            title: 'Panel de Administración Entre Nosotros',
+            style: {
+              width: '100%',
+              height: '100%',
+              border: 'none',
+              backgroundColor: '#F8FAFC',
+            },
+          })}
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.desktopRoot}>
@@ -1676,5 +1752,55 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     color: '#2563EB',
+  },
+  adminShortcutRoot: {
+    flex: 1,
+    backgroundColor: '#0F172A',
+    ...(Platform.OS === 'web'
+      ? ({
+          height: '100vh',
+          width: '100vw',
+          overflow: 'hidden',
+        } as any)
+      : {}),
+  },
+  adminShortcutTopBar: {
+    height: 50,
+    backgroundColor: '#162836',
+    borderBottomWidth: 1,
+    borderBottomColor: '#223E52',
+    paddingHorizontal: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  adminShortcutBackBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: '#3B708F',
+    paddingVertical: 7,
+    paddingHorizontal: 14,
+    borderRadius: 9,
+  },
+  adminShortcutBackText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  adminShortcutTitleWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  adminShortcutTitleText: {
+    color: '#E2E8F0',
+    fontSize: 12.5,
+    fontWeight: '600',
+  },
+  adminShortcutFrameContainer: {
+    flex: 1,
+    width: '100%',
+    backgroundColor: '#F8FAFC',
   },
 });
