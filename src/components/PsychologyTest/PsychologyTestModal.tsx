@@ -261,9 +261,7 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
 
     try {
       setIsSubmittingDay(true);
-      const effectiveDayNum = !isDesktop
-        ? result.streakState.currentDayNumber || selectedDayNum
-        : selectedDayNum;
+      const effectiveDayNum = result.streakState.currentDayNumber || selectedDayNum;
       const { updatedResult } = await completeStreakDayWithEvidence({
         currentResult: result,
         dayNumber: effectiveDayNum,
@@ -297,9 +295,7 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
     setIsSwappingTask(true);
     try {
       const activeUid = user?.id || userId;
-      const effectiveDayNum = !isDesktop
-        ? result.streakState.currentDayNumber || selectedDayNum
-        : selectedDayNum;
+      const effectiveDayNum = result.streakState.currentDayNumber || selectedDayNum;
       const updated = await swapCurrentActivityTask(result, effectiveDayNum, activeUid);
       setResult(updated);
       if (onTestCompleted) {
@@ -333,9 +329,10 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
   const handlePostponeDay = async () => {
     if (!result || !result.streakState) return;
     const activeUid = user?.id || userId;
+    const effectiveDayNum = result.streakState.currentDayNumber || selectedDayNum;
     const { updatedResult, quote } = await postponeStreakDayWithEncouragement(
       result,
-      selectedDayNum,
+      effectiveDayNum,
       activeUid
     );
     setResult(updatedResult);
@@ -394,9 +391,7 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
     OFFICIAL_STREAK_BADGES.find((b) => b.id === activeTopic.badgeId) ||
     OFFICIAL_STREAK_BADGES[0];
 
-  const effectiveDayNum = !isDesktop
-    ? streak?.currentDayNumber || selectedDayNum
-    : selectedDayNum;
+  const effectiveDayNum = streak?.currentDayNumber || selectedDayNum;
 
   const activeDayObj =
     streak?.days.find((d) => d.dayNumber === effectiveDayNum) || streak?.days[0];
@@ -1140,7 +1135,7 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
             </View>
 
             {/* ANIMA Quote Box */}
-            <View style={styles.animaSupportQuoteBox}>
+            <View style={[styles.animaSupportQuoteBox, isDesktop && { marginBottom: 0 }]}>
               <Image
                 source={require('../../../assets/perfilANIMA.png')}
                 style={[
@@ -1167,10 +1162,8 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
               </TouchableOpacity>
             </View>
 
-            {/* Activity Steps:
-                - On Mobile: ONLY shows the 1 current day to fill ("SOL ME MOSTRARA UN DIA OSEA EL DIA QUE SEA DE LLENAR ACTIVIDAD, LOS DEMAS NO")
-                - On Desktop: Shows up to 12 activities at a time + "Ver más" button */}
-            {!isDesktop ? (
+            {/* En móvil se muestra solo el indicador compacto del día actual; la lista de pasos futuros se mantiene oculta */}
+            {!isDesktop && (
               <View style={styles.mobileSingleDayRow}>
                 <View
                   style={[
@@ -1187,96 +1180,6 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
                   </Text>
                 </View>
               </View>
-            ) : (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                nestedScrollEnabled={true}
-                contentContainerStyle={styles.activitiesStepsStrip}
-              >
-                {(streak?.days || []).slice(0, visibleStepsLimit).map((d) => {
-                  const isSelected = d.dayNumber === selectedDayNum;
-                  const isDone = d.status === 'completed';
-                  const isCurrent = d.dayNumber === streak?.currentDayNumber;
-                  return (
-                    <TouchableOpacity
-                      key={d.dayNumber}
-                      style={[
-                        styles.stepChip,
-                        isDone && {
-                          borderColor: activeTopic.borderColor,
-                          backgroundColor: activeTopic.softBg,
-                        },
-                        isCurrent && {
-                          borderColor: activeTopic.accentColor,
-                        },
-                        isSelected && {
-                          backgroundColor: activeTopic.accentColor,
-                          borderColor: activeTopic.accentColor,
-                        },
-                      ]}
-                      onPress={() => {
-                        setSelectedDayNum(d.dayNumber);
-                        setPostponedEncouragementQuote(null);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <Text
-                        style={[
-                          styles.stepChipText,
-                          isDone && { color: activeTopic.accentColor },
-                          isSelected && { color: '#FFFFFF', fontWeight: '800' },
-                        ]}
-                      >
-                        Act. {d.dayNumber}
-                      </Text>
-                      {isDone && (
-                        <Ionicons
-                          name={
-                            d.visibility === 'private'
-                              ? 'lock-closed'
-                              : 'checkmark-circle'
-                          }
-                          size={11}
-                          color={isSelected ? '#FFFFFF' : activeTopic.accentColor}
-                        />
-                      )}
-                    </TouchableOpacity>
-                  );
-                })}
-
-                {visibleStepsLimit < 100 && (
-                  <TouchableOpacity
-                    style={[
-                      styles.loadMoreStepsChip,
-                      { borderColor: activeTopic.accentColor },
-                    ]}
-                    onPress={handleLoadMoreSteps}
-                    disabled={isLoadingMoreSteps}
-                    activeOpacity={0.8}
-                  >
-                    {isLoadingMoreSteps ? (
-                      <ActivityIndicator size="small" color={activeTopic.accentColor} />
-                    ) : (
-                      <>
-                        <Ionicons
-                          name="add-circle-outline"
-                          size={13}
-                          color={activeTopic.accentColor}
-                        />
-                        <Text
-                          style={[
-                            styles.loadMoreStepsChipText,
-                            { color: activeTopic.accentColor },
-                          ]}
-                        >
-                          Ver más
-                        </Text>
-                      </>
-                    )}
-                  </TouchableOpacity>
-                )}
-              </ScrollView>
             )}
           </View>
 
