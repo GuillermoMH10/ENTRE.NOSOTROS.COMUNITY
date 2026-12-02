@@ -1895,18 +1895,20 @@ export const PsychologyTestModal: React.FC<PsychologyTestModalProps> = ({
         </ScrollView>
       )}
 
-      {/* Barra de navegación inferior siempre visible en Actividades */}
-      <BottomTabBar
-        activeTab="racha"
-        onTabPress={(tabId) => {
-          if (tabId === 'racha') return;
-          onClose();
-          if (onTabPress) onTabPress(tabId);
-        }}
-        onOpenStreakModal={() => {
-          // Ya estamos en la ventana de actividades
-        }}
-      />
+      {/* Barra de navegación inferior solo en móvil (en web escritorio ya está la barra lateral) */}
+      {!isDesktop && !isEmbeddedMode && (
+        <BottomTabBar
+          activeTab="racha"
+          onTabPress={(tabId) => {
+            if (tabId === 'racha') return;
+            onClose();
+            if (onTabPress) onTabPress(tabId);
+          }}
+          onOpenStreakModal={() => {
+            // Ya estamos en la ventana de actividades
+          }}
+        />
+      )}
     </SafeAreaView>
   );
 
@@ -2376,7 +2378,7 @@ const styles = StyleSheet.create({
   resultScrollContentDesktop: {
     paddingHorizontal: 22,
     paddingVertical: 18,
-    paddingBottom: 120,
+    paddingBottom: 40,
     flexGrow: 1,
     width: '100%',
   },

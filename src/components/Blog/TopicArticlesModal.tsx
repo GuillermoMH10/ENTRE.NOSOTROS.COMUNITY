@@ -616,26 +616,28 @@ export const TopicArticlesModal: React.FC<TopicArticlesModalProps> = ({
         )}
       </ScrollView>
 
-      {/* Barra de navegación inferior siempre visible */}
-      <BottomTabBar
-        activeTab="blog"
-        onTabPress={(tabId) => {
-          if (tabId === 'blog') {
-            if (selectedArticle) {
-              setSelectedArticle(null);
+      {/* Barra de navegación inferior solo en móvil (en web escritorio ya está la barra lateral) */}
+      {!isDesktop && !isEmbeddedMode && (
+        <BottomTabBar
+          activeTab="blog"
+          onTabPress={(tabId) => {
+            if (tabId === 'blog') {
+              if (selectedArticle) {
+                setSelectedArticle(null);
+              } else {
+                onClose();
+              }
             } else {
               onClose();
+              if (onTabPress) onTabPress(tabId);
             }
-          } else {
+          }}
+          onOpenStreakModal={() => {
             onClose();
-            if (onTabPress) onTabPress(tabId);
-          }
-        }}
-        onOpenStreakModal={() => {
-          onClose();
-          if (onOpenStreakModal) onOpenStreakModal();
-        }}
-      />
+            if (onOpenStreakModal) onOpenStreakModal();
+          }}
+        />
+      )}
 
       {/* Floating Reaction Picker */}
       <ReactionPicker
@@ -725,7 +727,7 @@ const styles = StyleSheet.create({
   desktopScrollContent: {
     paddingHorizontal: 18,
     paddingVertical: 18,
-    paddingBottom: 95,
+    paddingBottom: 40,
   },
 
   /* ======================================================================== */
