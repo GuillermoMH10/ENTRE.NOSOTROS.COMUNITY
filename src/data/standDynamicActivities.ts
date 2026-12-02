@@ -1,6 +1,6 @@
 export interface StandActivity {
   id: number;
-  category: 'Foto' | 'Consejo';
+  category: 'Foto' | 'Expresión' | 'Consejo';
   title: string;
   prompt: string;
   actionType: 'photo' | 'text' | 'text_or_photo';
@@ -8,412 +8,466 @@ export interface StandActivity {
 }
 
 export const STAND_ACTIVITIES: StandActivity[] = [
-  // ==========================================
-  // RETOS DE FOTOGRAFÍA (1 - 25)
-  // ==========================================
+  // =========================================================================
+  // FOTOS SENCILLAS DESDE TU ASIENTO O DE TU GALERÍA (1 - 18)
+  // =========================================================================
   {
     id: 1,
     category: 'Foto',
-    title: 'Sonrisa en el Stand',
-    prompt: 'Tómate una foto en nuestro stand o en el evento y compártela para transmitir buena energía a la comunidad.',
+    title: 'Algo que te dé tranquilidad',
+    prompt:
+      'Comparte desde tu galería o desde tu lugar una foto de un paisaje, detalle o momento que te transmita tranquilidad.',
     actionType: 'photo',
-    placeholder: 'Un saludo desde el stand de Entre Nosotros...',
+    placeholder: 'Esto siempre me transmite mucha calma porque...',
   },
   {
     id: 2,
     category: 'Foto',
-    title: 'Foto con quien te acompaña',
-    prompt: 'Captura una foto con la persona o personas que vinieron contigo hoy y dedícales unas palabras.',
+    title: 'Sonrisa desde tu asiento',
+    prompt:
+      'Tómate una selfie rápida sonriendo desde donde estás sentado para enviar buena energía a la comunidad.',
     actionType: 'photo',
-    placeholder: 'Acompañado de las mejores personas...',
+    placeholder: 'Un saludo con buena vibra para todos...',
   },
   {
     id: 3,
     category: 'Foto',
-    title: 'Tu mejor actitud',
-    prompt: 'Comparte una foto que refleje tu mejor actitud hoy para motivar a quienes visiten el muro.',
+    title: 'Con quien estás sentado',
+    prompt:
+      'Tómate una foto desde tu lugar junto a la persona o amigos que están sentados a tu lado hoy.',
     actionType: 'photo',
-    placeholder: 'Con la mejor actitud para este día...',
+    placeholder: 'Compartiendo este momento juntos...',
   },
   {
     id: 4,
     category: 'Foto',
-    title: 'Algo que te transmita paz',
-    prompt: 'Toma una foto de un detalle, rincón o elemento del lugar que te transmita serenidad en este momento.',
+    title: 'Tu vista desde tu lugar',
+    prompt:
+      'Sin levantarte de tu asiento, toma una foto de cómo se ve este momento desde tu perspectiva.',
     actionType: 'photo',
-    placeholder: 'Este momento y lugar me transmiten tranquilidad...',
+    placeholder: 'Aquí presente conociendo Entre Nosotros...',
   },
   {
     id: 5,
     category: 'Foto',
-    title: 'Foto con nuestro equipo',
-    prompt: 'Pídele una foto a los miembros del stand de Entre Nosotros y comparte tu experiencia con nosotros.',
+    title: 'Gesto de ánimo',
+    prompt:
+      'Tómate una foto desde tu asiento haciendo un pulgar arriba o señal de paz para motivar a quien vea el muro.',
     actionType: 'photo',
-    placeholder: 'Conociendo al equipo de Entre Nosotros...',
+    placeholder: 'Mucho ánimo para todos hoy...',
   },
   {
     id: 6,
     category: 'Foto',
-    title: 'Gesto de apoyo',
-    prompt: 'Tómate una foto haciendo un gesto de ánimo (pulgar arriba o saludo) para la comunidad.',
+    title: 'Un recuerdo feliz de tu galería',
+    prompt:
+      'Elige de tu celular una foto guardada de un día en el que te hayas sentido muy pleno o feliz y compártela.',
     actionType: 'photo',
-    placeholder: 'Un saludo con mucho ánimo para todos...',
+    placeholder: 'Recordar este día siempre me saca una sonrisa...',
   },
   {
     id: 7,
     category: 'Foto',
-    title: 'Tu perspectiva del evento',
-    prompt: 'Muestra en una fotografía tu perspectiva favorita del evento desde donde estás parado ahora.',
+    title: 'Tu mascota o animal favorito',
+    prompt:
+      'Busca en tu galería la foto de tu mascota o de un animalito que te dé ternura y alégranos el muro.',
     actionType: 'photo',
-    placeholder: 'Disfrutando el ambiente del evento...',
+    placeholder: 'Les comparto esta foto que siempre alegra mi día...',
   },
   {
     id: 8,
     category: 'Foto',
-    title: 'Mirada hacia adelante',
-    prompt: 'Tómate una foto viendo hacia adelante, simbolizando el compromiso de seguir avanzando.',
+    title: 'Un cielo o atardecer guardado',
+    prompt:
+      'Comparte desde tu galería la foto de un cielo, amanecer o atardecer que hayas tomado alguna vez.',
     actionType: 'photo',
-    placeholder: 'Mirando hacia adelante con determinación...',
+    placeholder: 'Un cielo bonito para recordar que todo pasa...',
   },
   {
     id: 9,
     category: 'Foto',
-    title: 'Foto de tus pasos',
-    prompt: 'Tómate una foto a tus pies o calzado, como recordatorio de cada paso que te ha traído hasta aquí.',
+    title: 'Un objeto especial que traes hoy',
+    prompt:
+      'Desde tu asiento, toma foto a algo que lleves contigo hoy (pulsera, reloj, libreta, llavero) y cuéntanos qué significa.',
     actionType: 'photo',
-    placeholder: 'Cada paso cuenta en este camino...',
+    placeholder: 'Siempre llevo esto conmigo porque...',
   },
   {
     id: 10,
     category: 'Foto',
-    title: 'Señal de fortaleza',
-    prompt: 'Captura una fotografía haciendo una señal de fuerza o victoria en el stand.',
+    title: 'Tu lugar favorito para descansar',
+    prompt:
+      'Sube desde tu galería una foto de ese lugar o rincón donde más disfrutas desconectarte y descansar.',
     actionType: 'photo',
-    placeholder: 'Seguimos de pie y con fuerza...',
+    placeholder: 'Mi lugar favorito para recargar energía es...',
   },
   {
     id: 11,
     category: 'Foto',
-    title: 'Detalle que llamó tu atención',
-    prompt: 'Fotografía algún folleto, objeto o detalle visual del stand que haya capturado tu atención.',
+    title: 'Saludo a la comunidad',
+    prompt:
+      'Tómate una foto saludando con la mano desde tu asiento para dejar tu recuerdo en Entre Nosotros.',
     actionType: 'photo',
-    placeholder: 'Me gustó este detalle del espacio...',
+    placeholder: 'Presente hoy en la dinámica de Entre Nosotros...',
   },
   {
     id: 12,
     category: 'Foto',
-    title: 'Foto de tu reflejo o silueta',
-    prompt: 'Captura una foto artística de tu reflejo, silueta o sombra en el entorno.',
+    title: 'Un café o comida reconfortante',
+    prompt:
+      'Busca en tu galería la foto de un café, postre o platillo que hayas disfrutado mucho recientemente.',
     actionType: 'photo',
-    placeholder: 'Presente y consciente en este espacio...',
+    placeholder: 'Los pequeños gustos también alegran el corazón...',
   },
   {
     id: 13,
     category: 'Foto',
-    title: 'Momento presente',
-    prompt: 'Haz una pausa de 10 segundos, observa a tu alrededor y captura una foto del momento presente.',
+    title: 'Una imagen que te inspire',
+    prompt:
+      'Comparte desde tu galería una fotografía o captura con una frase que te motive a seguir adelante.',
     actionType: 'photo',
-    placeholder: 'Viviendo el aquí y el ahora...',
+    placeholder: 'Guardo esta imagen porque me recuerda...',
   },
   {
     id: 14,
     category: 'Foto',
-    title: 'Mirada sincera',
-    prompt: 'Tómate un retrato de primer plano con una expresión tranquila y sincera.',
+    title: 'Una pausa en tus manos',
+    prompt:
+      'Desde tu asiento, toma una foto sencilla de tus manos descansando como recordatorio de regalarte un respiro hoy.',
     actionType: 'photo',
-    placeholder: 'Un momento de honestidad conmigo mismo...',
+    placeholder: 'Haciendo una pequeña pausa en medio del día...',
   },
   {
     id: 15,
     category: 'Foto',
-    title: 'Foto sosteniendo un mensaje',
-    prompt: 'Escribe una palabra positiva en un papel o servilleta y tómale una foto sosteniéndola en tu mano.',
+    title: 'Personas que iluminan tu vida',
+    prompt:
+      'Elige de tu galería una foto con amigos o familia a quienes agradezcas tener en tu camino.',
     actionType: 'photo',
-    placeholder: 'La palabra que elijo compartir hoy es...',
+    placeholder: 'Agradezco coincidir con personas así...',
   },
   {
     id: 16,
     category: 'Foto',
-    title: 'Tu entorno actual',
-    prompt: 'Muestra una fotografía panorámica del lugar donde te encuentras visitándonos hoy.',
+    title: 'La foto favorita de tu celular',
+    prompt:
+      'Sin pensarlo mucho, comparte de tu galería una de tus fotos favoritas y cuéntanos en una línea por qué te gusta.',
     actionType: 'photo',
-    placeholder: 'Así se vive la experiencia en el stand hoy...',
+    placeholder: 'Esta es de mis fotos favoritas porque...',
   },
   {
     id: 17,
     category: 'Foto',
-    title: 'Saludo a la comunidad',
-    prompt: 'Tómate una foto saludando con la mano hacia la cámara para la gente que verá tu publicación.',
+    title: 'Expresión de serenidad',
+    prompt:
+      'Respira hondo desde tu asiento y tómate una foto transmitiendo calma y tranquilidad.',
     actionType: 'photo',
-    placeholder: 'Un saludo para toda la comunidad de Entre Nosotros...',
+    placeholder: 'Respirando profundo y tomando el día con calma...',
   },
   {
     id: 18,
     category: 'Foto',
-    title: 'Pausa consciente',
-    prompt: 'Toma una foto de algo sencillo que te recuerde detenerte a respirar en medio del ruido.',
+    title: 'Un momento del que estás orgulloso',
+    prompt:
+      'Comparte de tu galería una imagen que represente un logro, viaje o etapa que superaste con esfuerzo.',
     actionType: 'photo',
-    placeholder: 'Regalándome una pausa necesaria...',
+    placeholder: 'Este momento me recuerda todo lo que he avanzado...',
   },
+
+  // =========================================================================
+  // EXPRESIÓN RÁPIDA Y SENCILLA DESDE TU ASIENTO (19 - 34)
+  // =========================================================================
   {
     id: 19,
-    category: 'Foto',
-    title: 'Foto espontánea',
-    prompt: 'Pídele a alguien que te tome una foto espontánea mientras observas el stand o conversas.',
-    actionType: 'photo',
-    placeholder: 'Un instante espontáneo capturado hoy...',
+    category: 'Expresión',
+    title: 'Escribe 3 palabras que te definen',
+    prompt:
+      'Piensa un instante desde tu lugar y escribe las 3 palabras que mejor describen tu esencia o forma de ser.',
+    actionType: 'text',
+    placeholder: 'Las 3 palabras que me definen son: 1..., 2..., 3...',
   },
   {
     id: 20,
-    category: 'Foto',
-    title: 'Expresión de calma',
-    prompt: 'Tómate una foto con ojos cerrados o mirada serena, transmitiendo tranquilidad.',
-    actionType: 'photo',
-    placeholder: 'Encontrando calma en este día...',
+    category: 'Expresión',
+    title: 'Tu canción refugio',
+    prompt:
+      'Escribe el nombre de esa canción que siempre pones en tus audífonos cuando necesitas subir el ánimo o calmarte.',
+    actionType: 'text',
+    placeholder: 'La canción que siempre me devuelve la calma es...',
   },
   {
     id: 21,
-    category: 'Foto',
-    title: 'Manos y apoyo',
-    prompt: 'Tómate una foto de tus manos o un saludo con alguien, simbolizando la ayuda mutua.',
-    actionType: 'photo',
-    placeholder: 'Nadie tiene que cruzar el camino en soledad...',
+    category: 'Expresión',
+    title: 'Tres cosas que agradeces hoy',
+    prompt:
+      'Desde donde estás sentado, escribe tres cosas simples pero valiosas por las que te sientes agradecido hoy.',
+    actionType: 'text',
+    placeholder: 'Hoy agradezco por: 1..., 2..., 3...',
   },
   {
     id: 22,
-    category: 'Foto',
-    title: 'Tu rincón favorito hoy',
-    prompt: 'Fotografía el lugar exacto del evento que más cómodo te hizo sentir durante tu visita.',
-    actionType: 'photo',
-    placeholder: 'El espacio más agradable de mi visita...',
+    category: 'Expresión',
+    title: 'Una palabra para tu momento actual',
+    prompt:
+      'Elige una sola palabra que represente lo que deseas para tu vida en esta etapa y explica brevemente por qué.',
+    actionType: 'text',
+    placeholder: 'La palabra que elijo para esta etapa es...',
   },
   {
     id: 23,
-    category: 'Foto',
-    title: 'Postal de tu visita',
-    prompt: 'Captura una foto de recuerdo del stand como si fuera una postal para alguien querido.',
-    actionType: 'photo',
-    placeholder: 'Una postal de mi paso por el stand...',
+    category: 'Expresión',
+    title: 'Algo pequeño que siempre te hace sonreír',
+    prompt:
+      'Cuéntanos ese detalle sencillo de la vida diaria que nunca falla en sacarte una sonrisa.',
+    actionType: 'text',
+    placeholder: 'Algo sencillo que siempre me alegra el día es...',
   },
   {
     id: 24,
-    category: 'Foto',
-    title: 'Conexión y comunidad',
-    prompt: 'Fotografía a un grupo de personas conversando o interactuando en el espacio.',
-    actionType: 'photo',
-    placeholder: 'Ver a personas conectando nos recuerda lo importante de hablar...',
+    category: 'Expresión',
+    title: 'Tu frase favorita',
+    prompt:
+      'Comparte esa frase corta, refrán o pensamiento que guardas en la memoria porque te impulsa cuando dudas.',
+    actionType: 'text',
+    placeholder: 'Una frase que siempre llevo conmigo es...',
   },
   {
     id: 25,
-    category: 'Foto',
-    title: 'Cierre de visita',
-    prompt: 'Tómate una foto antes de retirarte del stand para dejar testimonio de tu paso por aquí.',
-    actionType: 'photo',
-    placeholder: 'Concluyendo mi visita con una gran experiencia...',
+    category: 'Expresión',
+    title: 'Un sueño o meta que te ilusiona',
+    prompt:
+      'Escribe en un par de líneas una meta personal o sueño que hoy te motive a levantarte cada mañana.',
+    actionType: 'text',
+    placeholder: 'Algo que me ilusiona mucho lograr es...',
   },
-
-  // ==========================================
-  // CONSEJOS Y PALABRAS DE APOYO (26 - 50)
-  // ==========================================
   {
     id: 26,
-    category: 'Consejo',
-    title: 'Palabras de aliento',
-    prompt: 'Escribe un consejo para alguien que hoy pueda estar atravesando por un momento difícil o de incertidumbre.',
+    category: 'Expresión',
+    title: 'Lo que más valoras en una amistad',
+    prompt:
+      'Escribe en pocas palabras cuál es la cualidad que más agradeces encontrar en un buen amigo o amiga.',
     actionType: 'text',
-    placeholder: 'Recuerda que los días difíciles también terminan y...',
+    placeholder: 'Lo que más valoro en una amistad verdadera es...',
   },
   {
     id: 27,
-    category: 'Consejo',
-    title: 'Mensaje a tu yo del pasado',
-    prompt: '¿Qué consejo le darías hoy a tu versión de hace unos años para calmar sus preocupaciones?',
+    category: 'Expresión',
+    title: 'Una pequeña victoria de esta semana',
+    prompt:
+      'Comparte algo que hayas cumplido o superado en estos días, aunque parezca pequeño, y celébralo aquí.',
     actionType: 'text',
-    placeholder: 'Le diría que no se preocupe tanto, porque al final...',
+    placeholder: 'Mi pequeña victoria de estos días fue...',
   },
   {
     id: 28,
-    category: 'Consejo',
-    title: 'Frase que te sostiene',
-    prompt: 'Comparte la frase o pensamiento que más te ayuda a mantener la calma cuando sientes presión.',
+    category: 'Expresión',
+    title: 'Tu pasatiempo para desconectar',
+    prompt:
+      'Cuéntanos qué actividad disfrutas hacer en tu tiempo libre cuando quieres despejar la mente del estrés.',
     actionType: 'text',
-    placeholder: 'La frase que siempre me repito es...',
+    placeholder: 'Para despejar mi mente lo que más disfruto es...',
   },
   {
     id: 29,
-    category: 'Consejo',
-    title: 'El valor de pedir ayuda',
-    prompt: 'Escribe unas palabras sobre por qué buscar apoyo emocional o profesional es un acto de valentía.',
+    category: 'Expresión',
+    title: 'Una fortaleza tuya que reconoces',
+    prompt:
+      'Escribe una cualidad positiva tuya que te haya ayudado a salir adelante en momentos complicados.',
     actionType: 'text',
-    placeholder: 'Pedir ayuda no es señal de debilidad, sino de...',
+    placeholder: 'Una fortaleza que reconozco en mí es...',
   },
   {
     id: 30,
-    category: 'Consejo',
-    title: 'Consejo para soltar el control',
-    prompt: 'Comparte un consejo práctico que te sirva para dejar ir lo que no está en tus manos cambiar.',
+    category: 'Expresión',
+    title: 'Tu momento favorito del día',
+    prompt:
+      'Cuéntanos cuál es tu momento favorito del día (mañana, atardecer o noche) y qué te hace disfrutarlo.',
     actionType: 'text',
-    placeholder: 'Cuando algo escapa de mi control, lo que hago es...',
+    placeholder: 'Mi momento favorito del día es cuando...',
   },
   {
     id: 31,
-    category: 'Consejo',
-    title: 'Recordatorio de paciencia',
-    prompt: 'Deja un consejo sobre la importancia de ser paciente con nuestros propios procesos y tiempos.',
+    category: 'Expresión',
+    title: 'Una película o libro que recomiendas',
+    prompt:
+      'Recomienda una película, serie o libro que te haya dejado un mensaje positivo o reconfortante.',
     actionType: 'text',
-    placeholder: 'Cada quien lleva su propio ritmo, por eso es importante...',
+    placeholder: 'Recomiendo mucho ver o leer... porque...',
   },
   {
     id: 32,
-    category: 'Consejo',
-    title: 'Un hábito que te cambió',
-    prompt: 'Comparte un hábito o cambio pequeño en tu rutina que haya mejorado notablemente tu bienestar mental.',
+    category: 'Expresión',
+    title: 'Un buen deseo para quien te lea',
+    prompt:
+      'Escribe un deseo sincero y breve para la próxima persona de la comunidad que lea tu mensaje en el muro.',
     actionType: 'text',
-    placeholder: 'El pequeño hábito que más me ha ayudado es...',
+    placeholder: 'A ti que estás leyendo esto hoy, deseo que...',
   },
   {
     id: 33,
-    category: 'Consejo',
-    title: 'Consejo para cultivar gratitud',
-    prompt: '¿Cómo haces para recordar las cosas valiosas de tu vida incluso cuando tienes un mal día?',
+    category: 'Expresión',
+    title: 'Algo que hoy decides soltar',
+    prompt:
+      'Escribe en una frase breve alguna preocupación o presión innecesaria que hoy eliges dejar atrás.',
     actionType: 'text',
-    placeholder: 'Para no perder la perspectiva en días pesados, suelo...',
+    placeholder: 'Hoy elijo soltar la presión de...',
   },
   {
     id: 34,
-    category: 'Consejo',
-    title: 'Cómo acompañar a un amigo',
-    prompt: 'Deja un consejo sobre cómo escuchar y acompañar a un ser querido que no se siente bien emocionalmente.',
+    category: 'Expresión',
+    title: 'Un agradecimiento especial',
+    prompt:
+      'Dedica unas palabras breves a una persona importante en tu vida que siempre te haya brindado su apoyo.',
     actionType: 'text',
-    placeholder: 'A veces lo que más ayuda a un amigo no es darle soluciones, sino...',
+    placeholder: 'Hoy quiero agradecer especialmente a... por...',
   },
+
+  // =========================================================================
+  // CONSEJOS BREVES DESDE TU ASIENTO (35 - 50)
+  // =========================================================================
   {
     id: 35,
     category: 'Consejo',
-    title: 'Mensaje de autocuidado',
-    prompt: 'Escribe un recordatorio sincero sobre la importancia de descansar y no exigirse de más.',
+    title: 'Consejo para un día pesado',
+    prompt:
+      'Desde tu experiencia, escribe un consejo breve para alguien que hoy siente que tuvo una semana difícil.',
     actionType: 'text',
-    placeholder: 'Descansar también es parte del camino, recuerda...',
+    placeholder: 'Cuando tengas un día pesado, recuerda que...',
   },
   {
     id: 36,
     category: 'Consejo',
-    title: 'Aprender de los errores',
-    prompt: 'Comparte qué aprendizaje positivo rescatas de un tropiezo que al inicio te causó mucho dolor.',
+    title: 'Mensaje a tu yo de hace unos años',
+    prompt:
+      'Si pudieras decirle una sola frase a tu versión más joven para darle tranquilidad, ¿qué le dirías?',
     actionType: 'text',
-    placeholder: 'Ese tropiezo me enseñó que...',
+    placeholder: 'A mi yo de hace unos años le diría...',
   },
   {
     id: 37,
     category: 'Consejo',
-    title: 'Un motivo para sonreír',
-    prompt: 'Comparte un consejo o reflexión para encontrar motivos de alegría en lo cotidiano.',
+    title: 'Tu mejor tip para recuperar la calma',
+    prompt:
+      'Comparte qué truco sencillo te funciona a ti para tranquilizarte cuando te sientes nervioso o estresado.',
     actionType: 'text',
-    placeholder: 'Siempre hay un motivo para sonreír cuando prestamos atención a...',
+    placeholder: 'Cuando me siento estresado, lo que más me sirve es...',
   },
   {
     id: 38,
     category: 'Consejo',
-    title: 'Establecer límites sanos',
-    prompt: '¿Qué consejo le darías a alguien que le cuesta trabajo decir que no o poner límites a los demás?',
+    title: 'Por qué vale la pena pedir ayuda',
+    prompt:
+      'Escribe un breve consejo animando a no guardarse todo en silencio y hablar cuando algo duele.',
     actionType: 'text',
-    placeholder: 'Poner límites no es egoísmo, es necesario para...',
+    placeholder: 'Hablar de lo que sientes vale la pena porque...',
   },
   {
     id: 39,
     category: 'Consejo',
-    title: 'Respirar antes de reaccionar',
-    prompt: 'Comparte una técnica o consejo que te ayude a no reaccionar impulsivamente ante la frustración.',
+    title: 'Recordatorio para no compararte',
+    prompt:
+      'Deja unas palabras para quien se siente presionado al comparar su proceso con el de los demás.',
     actionType: 'text',
-    placeholder: 'Antes de responder o explotar por enojo, lo mejor es...',
+    placeholder: 'Cada persona avanza a su propio tiempo, por eso...',
   },
   {
     id: 40,
     category: 'Consejo',
-    title: 'Dejar de compararse',
-    prompt: 'Deja un mensaje para quienes se sienten atrasados en la vida al compararse con otras personas.',
+    title: 'Consejo para descansar sin culpa',
+    prompt:
+      'Escribe un recordatorio amable sobre por qué detenerse a descansar también es necesario para estar bien.',
     actionType: 'text',
-    placeholder: 'Tu camino no se mide con el reloj de los demás, porque...',
+    placeholder: 'Date permiso de descansar sin culpa porque...',
   },
   {
     id: 41,
     category: 'Consejo',
-    title: 'Qué hacer en un día abrumador',
-    prompt: '¿Qué paso sencillo recomiendas dar cuando sentimos que todo se junta y no sabemos por dónde empezar?',
+    title: 'Cómo acompañar a un buen amigo',
+    prompt:
+      'Comparte un consejo corto sobre la mejor manera de estar presente para alguien que se siente triste.',
     actionType: 'text',
-    placeholder: 'Cuando te sientas saturado, da un solo paso pequeño como...',
+    placeholder: 'A veces la mejor forma de apoyar a un amigo es...',
   },
   {
     id: 42,
     category: 'Consejo',
-    title: 'Escucharse a uno mismo',
-    prompt: 'Escribe un consejo sobre la importancia de prestar atención a lo que nuestro cuerpo y mente nos piden.',
+    title: 'Consejo después de equivocarse',
+    prompt:
+      '¿Qué palabras le dirías a alguien que hoy se está juzgando demasiado duro por haber cometido un error?',
     actionType: 'text',
-    placeholder: 'A veces el cuerpo nos pide parar y es fundamental...',
+    placeholder: 'Equivocarse es parte de aprender, recuerda...',
   },
   {
     id: 43,
     category: 'Consejo',
-    title: 'Consejo para perdonarse',
-    prompt: '¿Qué le dirías a alguien que sigue culpándose por decisiones pasadas que ya no puede cambiar?',
+    title: 'Un hábito chiquito que hace bien',
+    prompt:
+      'Recomienda un hábito sencillo y realista que a ti te haya ayudado a sentirte con mayor bienestar.',
     actionType: 'text',
-    placeholder: 'Hiciste lo mejor que pudiste con la madurez que tenías entonces, ahora...',
+    placeholder: 'Un pequeño hábito que recomiendo mucho es...',
   },
   {
     id: 44,
     category: 'Consejo',
-    title: 'Celebrar los logros pequeños',
-    prompt: 'Comparte un consejo sobre por qué levantarse de la cama o salir a caminar ya merece ser celebrado.',
+    title: 'Para cuando la mente piensa de más',
+    prompt:
+      'Comparte un consejo breve para esos momentos en los que damos mil vueltas a cosas que aún no pasan.',
     actionType: 'text',
-    placeholder: 'No subestimes tus pequeñas victorias, celebrar cada paso es...',
+    placeholder: 'Cuando mi mente empieza a sobrepensar, procuro...',
   },
   {
     id: 45,
     category: 'Consejo',
-    title: 'Encontrar calma en la rutina',
-    prompt: 'Cuéntanos un momento de tu día a día que consideres tu refugio de tranquilidad.',
+    title: 'Tenerte paciencia en tu proceso',
+    prompt:
+      'Escribe unas palabras recordando que los cambios importantes se construyen paso a paso y sin prisa.',
     actionType: 'text',
-    placeholder: 'Mi momento de mayor serenidad durante el día es cuando...',
+    placeholder: 'Ten paciencia contigo mismo, porque...',
   },
   {
     id: 46,
     category: 'Consejo',
-    title: 'Mantener la esperanza',
-    prompt: 'Deja unas palabras sinceras para quien siente que ha perdido la motivación para seguir adelante.',
+    title: 'Aprender a decir que no',
+    prompt:
+      'Deja un consejo sencillo para quienes les cuesta trabajo poner límites por miedo a quedar mal.',
     actionType: 'text',
-    placeholder: 'Incluso en las noches más largas, el amanecer siempre llega porque...',
+    placeholder: 'Cuidar tu paz y poner límites es importante porque...',
   },
   {
     id: 47,
     category: 'Consejo',
-    title: 'Hablarte con amabilidad',
-    prompt: '¿Cómo cambias tu diálogo interno cuando notas que estás siendo demasiado duro contigo mismo?',
+    title: 'Palabras para quien se siente solo',
+    prompt:
+      'Escribe un mensaje cálido de compañía para alguien que hoy necesite recordar que no está solo.',
     actionType: 'text',
-    placeholder: 'Trátate como tratarías a la persona que más quieres en el mundo...',
+    placeholder: 'Aunque hoy el día se sienta difícil, recuerda que...',
   },
   {
     id: 48,
     category: 'Consejo',
-    title: 'El valor de expresar emociones',
-    prompt: 'Escribe un consejo sobre por qué llorar o desahogarse es parte natural y saludable de sanar.',
+    title: 'Consejo antes de empezar algo nuevo',
+    prompt:
+      '¿Qué consejo le darías a una persona que siente nervios de iniciar una nueva etapa o proyecto?',
     actionType: 'text',
-    placeholder: 'Guardarse las lágrimas solo hace más pesado el camino, expresar lo que sientes...',
+    placeholder: 'Es normal sentir nervios al empezar, pero...',
   },
   {
     id: 49,
     category: 'Consejo',
-    title: 'Mensaje contra la soledad',
-    prompt: '¿Qué mensaje le enviarías a una persona que en este instante siente que nadie la comprende?',
+    title: 'Hablarte como a alguien que quieres',
+    prompt:
+      'Comparte un recordatorio breve sobre la importancia de tratarnos a nosotros mismos con respeto y cariño.',
     actionType: 'text',
-    placeholder: 'Aunque a veces no lo parezca, siempre hay alguien dispuesto a escucharte y...',
+    placeholder: 'Háblate con la misma amabilidad con la que...',
   },
   {
     id: 50,
     category: 'Consejo',
-    title: 'Tu mayor lección de vida',
-    prompt: 'Comparte la lección más valiosa que la vida te ha enseñado hasta el día de hoy.',
+    title: 'El mejor consejo que te han dado',
+    prompt:
+      'Resume en una frase el mejor consejo de vida que alguien te dio alguna vez y que nunca olvidaste.',
     actionType: 'text',
-    placeholder: 'Si pudiera resumir mi mayor lección de vida sería que...',
+    placeholder: 'El mejor consejo que me han dado en la vida es...',
   },
 ];
 
@@ -423,11 +477,11 @@ export function getRandomStandActivity(): StandActivity {
 }
 
 export const ANIMA_CONGRATS_ADVICE: string[] = [
-  'Muchas gracias por sumarte a Entre Nosotros. Tus palabras y tu presencia aportan un gran valor a esta comunidad.',
-  'Tu aporte ya forma parte de nuestro muro. A veces una sola frase o una imagen positiva puede cambiar el día de quien la lee.',
-  'Gracias por participar en nuestro stand. Cuidar de nuestro bienestar emocional y conectar con otros es un paso fundamental.',
-  'Agradecemos sinceramente tu colaboración. Compartir experiencias y consejos fortalece los lazos de apoyo mutuo.',
-  'Gracias por acompañarnos el día de hoy. Esperamos que esta visita sea el inicio de un espacio seguro para ti.',
+  'Muchas gracias por sumarte a Entre Nosotros. Tus palabras y tu participación aportan un gran valor a esta comunidad.',
+  'Tu aporte ya forma parte de nuestro muro. A veces una frase sincera o una imagen tranquila puede iluminar el día de quien la lee.',
+  'Gracias por participar en esta dinámica. Dedicar un minuto a compartir y conectar con otros fortalece el bienestar de todos.',
+  'Agradecemos de corazón tu mensaje. Construir espacios cálidos y empáticos empieza con pequeños gestos como el tuyo.',
+  'Gracias por acompañarnos hoy. Esperamos que Entre Nosotros sea siempre un espacio seguro y cercano para ti.',
 ];
 
 export function getRandomAnimaAdvice(): string {

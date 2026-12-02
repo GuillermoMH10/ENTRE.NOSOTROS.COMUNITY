@@ -255,7 +255,7 @@ export const StandDynamicModal: React.FC<StandDynamicModalProps> = ({
                       Descubre tu dinámica
                     </Text>
                     <Text style={styles.spinPromptSub}>
-                      Toca el botón para recibir un reto de fotografía o un tema para compartir un consejo.
+                      Toca el botón para recibir una dinámica sencilla que puedes realizar ahora mismo desde tu lugar.
                     </Text>
 
                     <TouchableOpacity
@@ -285,7 +285,11 @@ export const StandDynamicModal: React.FC<StandDynamicModalProps> = ({
                     <View style={styles.activityHeaderRow}>
                       <View style={styles.categoryBadge}>
                         <Text style={styles.categoryBadgeText}>
-                          {activity?.category === 'Foto' ? 'Dinámica de Foto' : 'Dinámica de Consejo'}
+                          {activity?.category === 'Foto'
+                            ? 'Dinámica de Foto'
+                            : activity?.category === 'Expresión'
+                            ? 'Dinámica Personal'
+                            : 'Dinámica de Consejo'}
                         </Text>
                       </View>
 
@@ -326,7 +330,7 @@ export const StandDynamicModal: React.FC<StandDynamicModalProps> = ({
 
                     {/* Message / Advice Input */}
                     <View style={styles.fieldSection}>
-                      <Text style={styles.fieldLabel}>Mensaje o consejo</Text>
+                      <Text style={styles.fieldLabel}>Tu respuesta o mensaje</Text>
                       <TextInput
                         style={styles.textArea}
                         placeholder={activity?.placeholder || 'Escribe tus palabras aquí...'}
@@ -343,7 +347,9 @@ export const StandDynamicModal: React.FC<StandDynamicModalProps> = ({
 
                     {/* Photo / Camera Section */}
                     <View style={styles.fieldSection}>
-                      <Text style={styles.fieldLabel}>Foto</Text>
+                      <Text style={styles.fieldLabel}>
+                        {activity?.category === 'Foto' ? 'Foto' : 'Foto (opcional)'}
+                      </Text>
                       {imageUri ? (
                         <View style={styles.imagePreviewWrapper}>
                           <Image source={{ uri: imageUri }} style={styles.imagePreview} />

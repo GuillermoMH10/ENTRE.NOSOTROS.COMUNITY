@@ -272,7 +272,11 @@ export const PostCard: React.FC<PostCardProps> = ({
             {post.dynamicActivityCategory ? (
               <View style={styles.standCategoryPill}>
                 <Text style={styles.standCategoryText}>
-                  {post.dynamicActivityCategory === 'Foto' ? 'Foto' : 'Consejo'}
+                  {post.dynamicActivityCategory === 'Foto'
+                    ? 'Foto'
+                    : post.dynamicActivityCategory === 'Expresión'
+                    ? 'Personal'
+                    : 'Consejo'}
                 </Text>
               </View>
             ) : null}
