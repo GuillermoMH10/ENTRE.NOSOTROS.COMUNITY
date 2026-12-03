@@ -566,6 +566,29 @@ export async function toggleCommentHeart(
 }
 
 /**
+ * Deletes a comment from a post (allowed for the post author or the comment author)
+ */
+export async function deleteComment(
+  postId: string,
+  commentId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    await deleteDoc(doc(db, `posts/${postId}/comments`, commentId));
+    try {
+      await updateDoc(doc(db, 'posts', postId), {
+        commentsCount: increment(-1),
+      });
+    } catch (countErr) {
+      console.warn('No se pudo actualizar el contador de comentarios:', countErr);
+    }
+    return { success: true };
+  } catch (error: any) {
+    console.error('Error al eliminar comentario:', error);
+    return { success: false, error: error.message || 'Error al eliminar el comentario' };
+  }
+}
+
+/**
  * Deletes a post from Firestore
  */
 export async function deletePost(postId: string): Promise<{ success: boolean; error?: string }> {

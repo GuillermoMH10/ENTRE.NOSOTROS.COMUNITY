@@ -24,6 +24,7 @@ import {
   addComment,
   subscribeToComments,
   toggleCommentHeart,
+  deleteComment,
   subscribeToLiveUserProfile,
 } from '../services/postsService';
 
@@ -154,6 +155,39 @@ export const CommentsScreen: React.FC<CommentsScreenProps> = ({
     await toggleCommentHeart(post.id, comment.id, comment.authorHeart);
   };
 
+  // Delete comment (post author can delete ANY comment; comment author can delete their own)
+  const handleDeleteComment = (comment: PostComment) => {
+    if (!user || !post) return;
+    const canDelete = user.id === post.authorId || user.id === comment.authorId;
+    if (!canDelete) return;
+
+    const isOwnComment = user.id === comment.authorId;
+    const message = isOwnComment
+      ? '¿Deseas eliminar tu comentario?'
+      : `¿Deseas eliminar el comentario de @${comment.authorUsername} de tu publicación?`;
+
+    const runDelete = async () => {
+      // Optimistic removal
+      setComments((prev) => prev.filter((c) => c.id !== comment.id));
+      const result = await deleteComment(post.id, comment.id);
+      if (!result.success) {
+        Alert.alert('Error', result.error || 'No se pudo eliminar el comentario.');
+      }
+    };
+
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined' && window.confirm(message)) {
+        runDelete();
+      }
+      return;
+    }
+
+    Alert.alert('Eliminar comentario', message, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Eliminar', style: 'destructive', onPress: runDelete },
+    ]);
+  };
+
   // Open full-screen image viewer
   const handleOpenViewer = (imagesList: string[], idx = 0) => {
     setViewerImages(imagesList);
@@ -252,24 +286,39 @@ export const CommentsScreen: React.FC<CommentsScreenProps> = ({
               <View style={styles.commentBody}>
                 <View style={styles.commentHeader}>
                   <Text style={styles.commentUsername}>@{item.authorUsername}</Text>
-                  {/* Author Heart Indicator / Button */}
-                  <TouchableOpacity
-                    style={[
-                      styles.heartBtn,
-                      item.authorHeart && styles.heartBtnActive,
-                    ]}
-                    onPress={() => handleHeartPress(item)}
-                    activeOpacity={isPostAuthor ? 0.7 : 1}
-                  >
-                    <Ionicons
-                      name={item.authorHeart ? 'heart' : 'heart-outline'}
-                      size={16}
-                      color={item.authorHeart ? '#D47355' : colors.textMuted}
-                    />
-                    {item.authorHeart && (
-                      <Text style={styles.authorHeartBadge}>Autor</Text>
+                  <View style={styles.commentActionsRow}>
+                    {/* Author Heart Indicator / Button */}
+                    <TouchableOpacity
+                      style={[
+                        styles.heartBtn,
+                        item.authorHeart && styles.heartBtnActive,
+                      ]}
+                      onPress={() => handleHeartPress(item)}
+                      activeOpacity={isPostAuthor ? 0.7 : 1}
+                    >
+                      <Ionicons
+                        name={item.authorHeart ? 'heart' : 'heart-outline'}
+                        size={16}
+                        color={item.authorHeart ? '#D47355' : colors.textMuted}
+                      />
+                      {item.authorHeart && (
+                        <Text style={styles.authorHeartBadge}>Autor</Text>
+                      )}
+                    </TouchableOpacity>
+
+                    {/* Delete: post author can remove any comment, users can remove their own */}
+                    {user && (isPostAuthor || user.id === item.authorId) && (
+                      <TouchableOpacity
+                        style={styles.deleteCommentBtn}
+                        onPress={() => handleDeleteComment(item)}
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                        accessibilityLabel="Eliminar comentario"
+                      >
+                        <Ionicons name="trash-outline" size={15} color="#DC2626" />
+                      </TouchableOpacity>
                     )}
-                  </TouchableOpacity>
+                  </View>
                 </View>
                 <Text style={styles.commentText}>{item.text}</Text>
 
@@ -483,6 +532,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 2,
+  },
+  commentActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  deleteCommentBtn: {
+    padding: 4,
+    borderRadius: 8,
+    backgroundColor: '#FEF2F2',
   },
   heartBtnActive: {
     backgroundColor: '#FAF0EB',
